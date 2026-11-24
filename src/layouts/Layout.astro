@@ -58,7 +58,6 @@ const fullTitle = title === 'ZINNIASHARK' ? title : `${title} · ZINNIASHARK`;
           <nav aria-label={labels.navigation}>
             <a href={href('/products/')}>{labels.products}</a>
             <a href={href('/support/')}>{labels.support}</a>
-            <a href={href('/privacy/')}>{labels.privacy}</a>
             <a href={href('/contact/')}>{labels.contact}</a>
           </nav>
           <nav class="language-switcher" aria-label={labels.languages}>
@@ -69,10 +68,11 @@ const fullTitle = title === 'ZINNIASHARK' ? title : `${title} · ZINNIASHARK`;
         </div>
       </div>
     </header>
-    <aside class="container rename-notice" role="note"><p>{locale === 'ko' ? `${writer.previousName}가 ${writer.name}로 이름을 ${writer.renamePublished ? '변경했습니다.' : '변경할 예정입니다. 현재 Store에는 이전 이름으로 표시될 수 있습니다.'}` : `${writer.previousName} ${writer.renamePublished ? 'has been renamed to' : 'will be renamed to'} ${writer.name}.${writer.renamePublished ? '' : ' The Store may still show the previous name.'}`}</p></aside>
+
     <main>
       <slot />
     </main>
+    <aside class="container rename-notice" role="note"><p>{locale === 'ko' ? `${writer.previousName}가 ${writer.name}로 이름을 ${writer.renamePublished ? '변경했습니다.' : '변경할 예정입니다. 현재 Store에는 이전 이름으로 표시될 수 있습니다.'}` : `${writer.previousName} ${writer.renamePublished ? 'has been renamed to' : 'will be renamed to'} ${writer.name}.${writer.renamePublished ? '' : ' The Store may still show the previous name.'}`}</p></aside>
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>

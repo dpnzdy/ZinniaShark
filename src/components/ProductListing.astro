@@ -12,11 +12,12 @@ const ko = locale === 'ko';
   <section class="page-hero"><div class="container"><span class="eyebrow">{ko ? '제품' : 'Products'}</span><h1>{ko ? '목적이 분명한 도구.' : 'Tools with a clear purpose.'}</h1><p>{ko ? '유용한 일을 더 간편하게 할 수 있는 응용 소프트웨어와 모바일 앱을 만듭니다.' : 'We build application software and mobile apps that make useful work feel simpler.'}</p></div></section>
   <section class="section"><div class="container"><article class="product-panel">
     <div>
-      <div class="product-identity"><img src={writer.icon} width="48" height="48" alt="" /><span class="eyebrow">{ko ? '출시됨 · Windows 앱' : 'Released · Windows app'}</span></div>
+      <div class="product-identity"><img src={writer.icon} width="48" height="48" alt="" /><span class="eyebrow">{ko ? `Windows 공개판 ${writer.version}` : `Windows release ${writer.version}`}</span></div>
       <h2>ZinniaShark Note</h2>
       <p class="muted">{ko ? '글, 표, 이미지, 오디오, 비디오를 하나의 로컬 .adq 파일에 담으세요. 현재 공개 버전은 Microsoft Store에서 무료로 제공합니다.' : 'Keep writing, tables, images, audio, and video together in one local .adq file. The current public version is free on Microsoft Store.'}</p>
       <div class="actions"><StoreButton locale={locale} /><a class="button secondary" href={localizedPath('/products/adequora-writer/', locale)}>{ko ? '제품 보기' : 'View product'}</a></div>
       <p class="product-meta muted">Windows 10 22H2+ · Windows 11 · x64</p>
+      <a href={localizedPath('/products/adequora-writer/', locale) + '#development'}>{ko ? 'Windows·Android 개발 소식' : 'Windows and Android development'}</a>
     </div>
     <ProductPreview locale={locale} />
   </article></div></section>

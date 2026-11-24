@@ -16,6 +16,7 @@ export const writer = {
   installation: `${site}installation.html`,
   troubleshooting: `${site}troubleshooting.html`,
   releases: `${site}releases.html`,
+  development: `${site}development.html`,
   privacy: `${site}app-privacy.html`,
   androidPrivacy: `${site}android-app-privacy.html`,
   sample: `${site}docs/04_Adequora_Writer_글과_자료를_한_문서에.html`,

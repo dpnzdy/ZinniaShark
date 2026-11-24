@@ -6,11 +6,11 @@ const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
 const resources = ko ? [
   ['설치·시작 가이드', '지원 환경, WebView2와 첫 문서 저장 방법을 확인하세요.', writer.installation],
-  ['사용 가이드', '글을 쓰고 미디어를 더하고 이전 작업을 이어가는 방법을 알아보세요.', writer.guide],
+  ['Windows 공개판 사용 가이드', '문서 작성, 미디어 추가, 파일 저장 방법을 알아보세요.', writer.guide],
   ['문제 해결', '실행, 저장, 문서 열기와 미디어 문제의 해결 순서를 확인하세요.', writer.troubleshooting],
 ] : [
   ['Installation & setup', 'Check system requirements, WebView2, and how to save your first document.', writer.installation],
-  ['User guide', 'Learn to write, add media, and continue previous work.', writer.guide],
+  ['Windows release guide', 'Learn to write, add media, and save documents.', writer.guide],
   ['Troubleshooting', 'Find help with launching, saving, opening documents, and media.', writer.troubleshooting],
 ];
 ---
