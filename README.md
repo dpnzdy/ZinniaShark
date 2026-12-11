@@ -5,10 +5,10 @@
 ## 앱 개인정보처리방침 연결
 
 - 공식 원문은 제품 사이트에서 플랫폼별로 관리합니다. 회사 웹사이트 방침과 앱의 처리 범위는 구분합니다.
-- Windows: https://dpnzdy.github.io/ZinniaSharkNote/app-privacy.html — 시행일 2026-11-01 유지.
-- Android: https://dpnzdy.github.io/ZinniaSharkNote/android-app-privacy.html — 시행일 2026-11-13.
-- 공통 주소는 `src/data/adequora-writer.ts`의 privacy/androidPrivacy, 진입점은 `Layout.astro`, `ProductResources.astro`, 한·영 privacy 페이지입니다.
-- Android 정책 공개가 Google Play 앱 출시나 심사 승인을 뜻하지 않도록 표시합니다. 기존 Windows 다운로드와 공개 이력을 정책 추가만으로 변경하지 않습니다.
+- Windows 방침 시행일은 2026-11-01입니다. 제품 사이트의 ko/app-privacy.html과 en/app-privacy.html에 연결합니다.
+- Android 방침 v1.2의 시행일은 2026-12-09입니다. ko/android-app-privacy.html과 en/android-app-privacy.html에 연결합니다.
+- 제품 사이트 주소는 `src/data/adequora-writer.ts`의 `productPage`에서 언어에 맞춰 구성합니다.
+- 한·영 홈·제품·지원에서 Google Play 설치 링크를 제공합니다. 제품 상세의 Windows Free·Pro 버전과 Store 링크는 `src/data/adequora-writer.ts`에서 관리합니다.
 
 ## 검증
 

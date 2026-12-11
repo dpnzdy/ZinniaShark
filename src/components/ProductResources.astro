@@ -1,17 +1,17 @@
 ---
 import type { Locale } from '../i18n/ui';
-import { writer } from '../data/adequora-writer';
+import { productPage } from '../data/adequora-writer';
 interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
 const resources = ko ? [
-  ['설치·시작 가이드', '지원 환경, WebView2와 첫 문서 저장 방법을 확인하세요.', writer.installation],
-  ['Windows 공개판 사용 가이드', '문서 작성, 미디어 추가, 파일 저장 방법을 알아보세요.', writer.guide],
-  ['문제 해결', '실행, 저장, 문서 열기와 미디어 문제의 해결 순서를 확인하세요.', writer.troubleshooting],
+  ['설치·시작 가이드', '지원 환경, WebView2와 첫 문서 저장 방법을 확인하세요.', productPage(locale, 'installation.html')],
+  ['Windows 공개판 사용 가이드', '문서 작성, 미디어 추가, 파일 저장 방법을 알아보세요.', productPage(locale, 'guide.html')],
+  ['문제 해결', '실행, 저장, 문서 열기와 미디어 문제의 해결 순서를 확인하세요.', productPage(locale, 'troubleshooting.html')],
 ] : [
-  ['Installation & setup', 'Check system requirements, WebView2, and how to save your first document.', writer.installation],
-  ['Windows release guide', 'Learn to write, add media, and save documents.', writer.guide],
-  ['Troubleshooting', 'Find help with launching, saving, opening documents, and media.', writer.troubleshooting],
+  ['Installation & setup', 'Check system requirements, WebView2, and how to save your first document.', productPage(locale, 'installation.html')],
+  ['Windows release guide', 'Learn to write, add media, and save documents.', productPage(locale, 'guide.html')],
+  ['Troubleshooting', 'Find help with launching, saving, opening documents, and media.', productPage(locale, 'troubleshooting.html')],
 ];
 ---
 <section class="section tinted">
@@ -19,16 +19,15 @@ const resources = ko ? [
     <div class="section-intro">
       <span class="eyebrow">{ko ? '사용 안내' : 'Get started'}</span>
       <h2>{ko ? '첫 문서부터 차근차근.' : 'Start with your first document.'}</h2>
-      <p class="muted">{ko ? '제품 전용 사이트에서 자세한 안내를 확인하세요.' : 'Detailed documentation is available on the product website in Korean.'}</p>
+      <p class="muted">{ko ? '제품 전용 사이트에서 자세한 안내를 확인하세요.' : 'Find setup instructions and help on the product website.'}</p>
     </div>
     <div class="grid resource-grid">
-      {resources.map(([title, text, href]) => <a class="card resource-card" href={href} hreflang="ko"><h3>{title}{!ko && <span class="language-note">Korean</span>}</h3><p>{text}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>)}
+      {resources.map(([title, text, href]) => <a class="card resource-card" href={href} hreflang={locale}><h3>{title}</h3><p>{text}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>)}
     </div>
     <div class="resource-links">
-      <a href={writer.releases} hreflang="ko">{ko ? '버전 소식과 알려진 제한' : 'Release notes & known limitations (Korean)'} ↗</a>
-      <a href={writer.privacy} hreflang="ko">{ko ? 'Windows 앱 개인정보처리방침' : 'Windows app privacy policy (Korean)'} ↗</a>
-      <a href={writer.androidPrivacy} hreflang="ko">{ko ? 'Android 앱 개인정보처리방침' : 'Android app privacy policy (Korean)'} ↗</a>
+      <a href={productPage(locale, "releases.html")} hreflang={locale}>{ko ? '버전 소식과 알려진 제한' : 'Release notes & known limitations'} ↗</a>
+      <a href={productPage(locale, "app-privacy.html")} hreflang={locale}>{ko ? 'Windows 앱 개인정보처리방침' : 'Windows app privacy policy'} ↗</a>
+      <a href={productPage(locale, "android-app-privacy.html")} hreflang={locale}>{ko ? 'Android 앱 개인정보처리방침' : 'Android app privacy policy'} ↗</a>
     </div>
-    <p class="muted">{ko ? 'Android 앱은 Google Play 출시를 준비하고 있습니다. Android 개인정보처리방침 공개는 앱 출시나 심사 완료를 뜻하지 않습니다.' : 'The Android app is being prepared for Google Play. Publication of its privacy policy does not mean that the app has launched or passed review.'}</p>
   </div>
 </section>

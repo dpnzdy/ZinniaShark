@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductPreview from './ProductPreview.astro';
-import type { Locale } from '../i18n/ui';
-import { writer } from '../data/adequora-writer';
+import StoreButton from './StoreButton.astro';
+import { localizedPath, type Locale } from '../i18n/ui';
+import { productPage, writer } from '../data/adequora-writer';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ko = locale === 'ko';
@@ -17,8 +18,11 @@ const description = ko
       <p class="product-identity"><img src={writer.icon} width="34" height="34" alt=""/>ZinniaShark Note</p>
       <h1>{ko ? '오래 간직할 기록을 위한 소프트웨어' : 'Software for records worth keeping'}</h1>
       <p>{description}</p>
-      <a class="button" href={writer.site} hreflang="ko">{ko ? 'ZinniaShark Note 살펴보기' : 'Explore ZinniaShark Note (Korean)'} →</a>
-      <p class="platform-line">{ko ? 'Windows · Microsoft Store 배포 중' : 'Windows · Available on Microsoft Store'}<br/>{ko ? 'Android · Google Play 출시 예정' : 'Android · Coming to Google Play'}</p>
+      <div class="actions">
+        <a class="button" href={productPage(locale, 'download.html#editions')} hreflang={locale}>{ko ? 'Windows 다운로드' : 'Download for Windows'}</a>
+        <StoreButton {locale} edition="android" />
+      </div>
+      <p class="platform-line"><a href={localizedPath('/products/adequora-writer/', locale)}>{ko ? 'ZinniaShark Note 살펴보기' : 'Explore ZinniaShark Note'} →</a></p>
     </div>
     <ProductPreview {locale} eager />
   </section>

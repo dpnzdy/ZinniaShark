@@ -3,41 +3,43 @@ import Layout from '../layouts/Layout.astro';
 import StoreButton from './StoreButton.astro';
 import ProductPreview from './ProductPreview.astro';
 import ProductResources from './ProductResources.astro';
-import { writer } from '../data/adequora-writer';
+import { productPage, writer } from '../data/adequora-writer';
 import type { Locale } from '../i18n/ui';
 interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
 ---
-<Layout locale={locale} title="ZinniaShark Note" description={ko ? '글·표·이미지·음성·영상을 하나의 .adq 파일에 담는 무료 Windows 문서 작성 앱. Microsoft Store 다운로드와 설치·사용 안내를 확인하세요.' : 'A free Windows writing app for text, tables, images, audio, and video in one local .adq file. Download on Microsoft Store and find setup and user guides.'} path="/products/adequora-writer/" image={writer.screenshot} imageAlt={ko ? 'ZinniaShark Note의 공개 샘플 문서 편집 화면' : 'The ZinniaShark Note editor with a public sample document'}>
+<Layout locale={locale} title="ZinniaShark Note" description={ko ? '글·표·이미지·음성·영상을 하나의 .adq 파일에 담는 Windows·Android 문서 편집기입니다.' : 'A document editor for Windows and Android that keeps text, tables, images, audio, and video in one local .adq file.'} path="/products/adequora-writer/" image={writer.screenshot} imageAlt={ko ? 'ZinniaShark Note의 공개 샘플 문서 편집 화면' : 'The ZinniaShark Note editor with a public sample document'}>
   <section class="page-hero product-hero">
     <div class="container product-hero-grid">
       <div>
         <div class="product-identity"><img src={writer.icon} width="52" height="52" alt="" /><span class="eyebrow">ZinniaShark Note</span></div>
-        <span class="release-pill">{ko ? `Windows 공개판 ${writer.version} · 무료` : `Windows release ${writer.version} · Free`}</span>
         <h1>{ko ? '글과 미디어 자료를 한 문서에.' : 'Writing and media, in one document.'}</h1>
-        <p>{ko ? '글, 표, 이미지, 음성, 영상을 하나의 .adq 파일에 담는 무료 Windows 문서 작성 앱입니다. 소중한 기록을 내 컴퓨터에 보관하세요.' : 'A free Windows writing app that keeps text, tables, images, audio, and video in one .adq file. Keep what matters on your own computer.'}</p>
-        <div class="actions"><StoreButton locale={locale} /><a class="button secondary" href={writer.site} hreflang="ko" target="_blank" rel="noopener noreferrer">{ko ? '공식 제품 사이트' : 'Product site (Korean)'}<span class="sr-only">{ko ? ' (새 탭에서 열림)' : ' (opens in a new tab)'}</span></a></div>
-        <p class="product-meta">Windows 10 22H2+ · Windows 11 · x64</p>
+        <p>{ko ? '글, 표, 이미지, 음성, 영상을 하나의 .adq 파일에 담고 Windows와 Android에서 열어 편집하세요.' : 'Keep text, tables, images, audio, and video in one .adq file that you can open and edit on Windows and Android.'}</p>
+        <div class="actions">
+          <a class="button" href="#development">{ko ? 'Windows 다운로드' : 'Download for Windows'}</a>
+          <StoreButton {locale} edition="android" />
+        </div>
       </div>
       <ProductPreview locale={locale} eager />
     </div>
   </section>
   <section class="section" id="development"><div class="container">
-    <div class="section-intro"><h2>{ko ? '다음 버전 개발 소식' : 'In development'}</h2></div>
+    <div class="section-intro"><h2>{ko ? '플랫폼별 설치' : 'Install on your device'}</h2></div>
     <div class="grid">
       <article class="card">
-        <h3>{ko ? '다음 Windows 버전' : 'Next Windows version'}</h3>
-        <p>{ko ? '종료 시 저장할 문서를 선택하고, 필요한 작업은 파일 메뉴에서 복구본을 열 수 있습니다. Free와 Pro는 별도 앱으로 준비하고 있습니다.' : 'Choose which documents to save when closing the app, and open recovery copies from the File menu. Free and Pro are planned as separate apps.'}</p>
-        <a href={writer.development + '#windows'} hreflang="ko">{ko ? '저장·복구 변경 보기' : 'Saving and recovery changes (Korean)'} ↗</a>
+        <h3>Windows · Microsoft Store</h3>
+        <p>{ko ? 'Free와 Pro는 별도 앱입니다. Free는 무료이며 Pro는 30일 무료 체험과 일회성 구매를 제공합니다.' : 'Free and Pro are separate apps. Free is available at no charge, and Pro offers a 30-day free trial and a one-time purchase.'}</p>
+        <p class="product-meta">Free {writer.freeVersion} · Pro {writer.proVersion} · Windows x64</p>
+        <div class="actions"><StoreButton {locale} /><StoreButton {locale} edition="pro" /></div>
+        <p><a href={productPage(locale, 'download.html#editions')} hreflang={locale}>{ko ? 'Windows 에디션 비교' : 'Compare Windows editions'} ↗</a></p>
       </article>
       <article class="card">
-        <h3>{ko ? 'Android 개발 중' : 'Android in development'}</h3>
-        <p>{ko ? '글·표·미디어를 담는 단일 문서 편집 앱의 Google Play 공개를 준비하고 있습니다. Pro는 앱 내 구매로 전환할 계획입니다.' : 'We are preparing a single-document editor for writing, tables, and media for Google Play. Pro is planned as an in-app upgrade.'}</p>
-        <a href={writer.development + '#android'} hreflang="ko">{ko ? 'Android 개발 상태 보기' : 'Android development status (Korean)'} ↗</a>
+        <h3>Android · Google Play</h3>
+        <p>{ko ? '무료로 설치하고 한 번에 문서 하나를 편집할 수 있습니다. 지원 지역에서 Google Play로 Pro를 구매하고 복원할 수 있습니다.' : 'Install for free and edit one document at a time. You can buy and restore Pro through Google Play in supported regions.'}</p>
+        <a href={productPage(locale, 'download.html#android')} hreflang={locale}>{ko ? 'Android 설치 안내' : 'Android installation information'} ↗</a>
       </article>
     </div>
-    <div class="resource-links"><a href={writer.development + '#editions'} hreflang="ko">{ko ? 'Free/Pro 정책 보기' : 'Free and Pro policy (Korean)'} ↗</a></div>
   </div></section>
   <ProductResources locale={locale} />
 </Layout>

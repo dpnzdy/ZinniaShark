@@ -1,22 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductResources from './ProductResources.astro';
-import { writer } from '../data/adequora-writer';
+import StoreButton from './StoreButton.astro';
+import { productPage, writer } from '../data/adequora-writer';
 import type { Locale } from '../i18n/ui';
 interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
 const { blocks, media, trialDays, price } = writer.windowsOffer;
 const faqs = ko ? [
-  ['어떤 PC에서 사용할 수 있나요?', 'Windows 10 22H2(빌드 19045) 이상 또는 Windows 11의 x64 PC용입니다. 편집 화면에는 Microsoft Edge WebView2 Evergreen Runtime이 필요합니다. Android는 Google Play 공개를 준비하고 있습니다.'],
-  ['문서는 어디에 저장하나요?', '동기화되지 않는 로컬 고정 NTFS 드라이브의 일반 폴더에 .adq 파일로 저장하세요. OneDrive·네트워크 공유·USB 등 이동식 저장소에는 저장을 지원하지 않습니다. 중요한 문서는 저장한 뒤 별도 사본으로 백업하세요. 편집한 내용을 .adq 파일에 반영하려면 Ctrl+S를 눌러 저장하세요.'],
-  ['.adq 파일에는 무엇을 담을 수 있나요?', '글, 표, 이미지, 오디오, 비디오를 하나의 문서에 담을 수 있습니다. 현재 앱은 ADQ2 문서와 논리 형식 v3를 지원하며 과거 ADQ 형식은 지원하지 않습니다. Word·한글·PDF·Markdown 가져오기·내보내기는 제공하지 않습니다.'],
-  ['인터넷 연결 없이 사용할 수 있나요?', '문서 작성·열기·저장은 로컬에서 동작합니다. Microsoft Store에서 앱을 설치하거나 업데이트할 때는 인터넷 연결이 필요할 수 있습니다.'],
+  ['어떤 PC에서 사용할 수 있나요?', 'Windows 10 22H2(빌드 19045) 이상 또는 Windows 11의 x64 PC용입니다. 편집 화면에는 Microsoft Edge WebView2 Evergreen Runtime이 필요합니다.'],
+  ['문서는 어디에 저장하나요?', '동기화되지 않는 로컬 고정 NTFS 드라이브의 일반 폴더에 .adq 파일로 저장하세요. OneDrive·네트워크 공유·USB 등 이동식 저장소에는 저장을 지원하지 않습니다. 중요한 문서는 저장한 뒤 별도 사본으로 백업하세요. Ctrl+S로 저장할 수 있으며, 활성 문서 자동 저장은 설정에서 켤 수 있습니다.'],
+  ['.adq 파일에는 무엇을 담을 수 있나요?', '글, 표, 이미지, 오디오, 비디오를 하나의 문서에 담을 수 있습니다. 현재 앱은 ADQ2 문서와 논리 형식 v3를 지원하며 과거 ADQ 형식은 지원하지 않습니다. Windows는 PDF 내보내기를, Android는 Markdown 가져오기와 HTML 내보내기를 지원합니다.'],
+  ['인터넷 연결 없이 사용할 수 있나요?', '문서 작성·열기·저장은 로컬에서 동작합니다. Microsoft Store나 Google Play에서 앱을 설치하거나 업데이트할 때는 인터넷 연결이 필요할 수 있습니다.'],
 ] : [
-  ['Which PCs are supported?', 'Use an x64 PC with Windows 10 22H2 (build 19045) or later, or Windows 11. The editor requires Microsoft Edge WebView2 Evergreen Runtime. The Android app is in development for Google Play.'],
-  ['Where should I save documents?', 'Save .adq files in a non-synced folder on a local fixed NTFS drive. Saving to OneDrive, network shares, USB, or other removable storage is not supported. Keep separate backup copies of important saved files. Press Ctrl+S to save your changes to the .adq file.'],
-  ['What can an .adq file contain?', 'An .adq file brings writing, tables, images, audio, and video together. The current app supports ADQ2 documents with logical format version 3; legacy ADQ formats are not supported. Import and export for Word, HWP, PDF, and Markdown are not provided.'],
-  ['Can I work offline?', 'Writing, opening, and saving documents work locally. Installing or updating the app through Microsoft Store may require internet access.'],
+  ['Which PCs are supported?', 'Use an x64 PC with Windows 10 22H2 (build 19045) or later, or Windows 11. The editor requires Microsoft Edge WebView2 Evergreen Runtime.'],
+  ['Where should I save documents?', 'Save .adq files in a non-synced folder on a local fixed NTFS drive. Saving to OneDrive, network shares, USB, or other removable storage is not supported. Keep separate backup copies of important saved files. Press Ctrl+S to save, or enable active-document autosave in Settings.'],
+  ['What can an .adq file contain?', 'An .adq file brings writing, tables, images, audio, and video together. The current app supports ADQ2 documents with logical format version 3; legacy ADQ formats are not supported. Windows can export to PDF. Android can import Markdown and export to HTML.'],
+  ['Can I work offline?', 'Writing, opening, and saving documents work locally. Installing or updating the app through Microsoft Store or Google Play may require internet access.'],
 ];
 ---
 <Layout locale={locale} title={ko ? '지원' : 'Support'} description={ko ? 'ZinniaShark Note Free·Pro 다운로드, 가격, 지원 환경, 파일 저장에 대한 질문과 설치·사용 가이드, 제품 지원 연락처입니다.' : 'Find answers about ZinniaShark Note downloads, pricing, system requirements, and saving files, plus setup guides and product support.'} path="/support/">
@@ -34,10 +35,15 @@ const faqs = ko ? [
       <summary>{ko ? 'Free와 Pro는 무엇이 다른가요?' : 'What is the difference between Free and Pro?'}</summary>
       <p><strong>Free</strong>{ko ? `는 무료로 사용할 수 있으며, 문서 한 개에 최상위 블록을 최대 ${blocks}개, 미디어를 최대 ${media}개까지 추가할 수 있습니다.` : ` is free to use. Each document can contain up to ${blocks} top-level blocks and ${media} media items.`}</p>
       <p><strong>Pro</strong>{ko ? `는 ${trialDays}일 무료 체험을 제공하며, 일회성 구매 가격은 ${price}입니다. 체험 기간과 구매 후에는 이 두 개수 제한이 해제됩니다. 지역별 가격은 Microsoft Store에서 확인하세요.` : ` offers a ${trialDays}-day free trial and costs ${price} as a one-time purchase. Both count limits are lifted during the trial and after purchase. Check Microsoft Store for your regional price.`}</p>
-      <p><a class="comparison-link" href={writer.download + '#editions'} hreflang="ko">{ko ? 'Windows 에디션 비교 보기' : 'Compare Windows editions (Korean)'} →</a></p>
+      <p><a class="comparison-link" href={productPage(locale, "download.html#editions")} hreflang={locale}>{ko ? 'Windows 에디션 비교 보기' : 'Compare Windows editions'} →</a></p>
+    </details>
+    <details>
+      <summary>{ko ? 'Android 앱은 어디에서 설치하나요?' : 'Where can I install the Android app?'}</summary>
+      <p>{ko ? 'Google Play에서 설치하세요. 지원 지역에서는 앱에서 Pro 구매와 복원을 할 수 있습니다.' : 'Install it from Google Play. You can buy and restore Pro in the app in supported regions.'}</p>
+      <div class="actions"><StoreButton {locale} edition="android" /></div>
     </details>
     {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
-    <details><summary>{ko ? '지원 문의는 어떻게 하나요?' : 'How can I contact support?'}</summary><p>{ko ? 'ZinniaShark Note 제품 문의: ' : 'For ZinniaShark Note product support: '}<a href={`mailto:${writer.email}`}>{writer.email}</a>.</p><p>{ko ? '앱 버전, Windows 버전, 문제 발생 순서와 오류 메시지를 함께 보내주세요. 비밀번호와 민감한 문서 내용은 제외하고, 화면 캡처에도 개인정보가 포함되어 있는지 확인하세요.' : 'Include your app version, Windows version, steps to reproduce the issue, and any error message. Omit passwords and sensitive document contents, and check screenshots for personal information.'}</p><p>{ko ? '회사 일반·비즈니스 문의: ' : 'For company and business inquiries: '}<a href="mailto:contact@zinniashark.com">contact@zinniashark.com</a>.</p></details>
+    <details><summary>{ko ? '지원 문의는 어떻게 하나요?' : 'How can I contact support?'}</summary><p>{ko ? 'ZinniaShark Note 제품 문의: ' : 'For ZinniaShark Note product support: '}<a href={`mailto:${writer.email}`}>{writer.email}</a>.</p><p>{ko ? '앱 버전, Windows 또는 Android 버전, 문제 발생 순서와 오류 메시지를 함께 보내주세요. 비밀번호와 민감한 문서 내용은 제외하고, 화면 캡처에도 개인정보가 포함되어 있는지 확인하세요.' : 'Include your app version, Windows or Android version, steps to reproduce the issue, and any error message. Omit passwords and sensitive document contents, and check screenshots for personal information.'}</p><p>{ko ? '회사 일반·비즈니스 문의: ' : 'For company and business inquiries: '}<a href="mailto:contact@zinniashark.com">contact@zinniashark.com</a>.</p></details>
   </div></section>
   <ProductResources locale={locale} />
 </Layout>
