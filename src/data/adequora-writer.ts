@@ -1,5 +1,7 @@
 // Public Store package versions checked on 2026-12-11.
 const site = 'https://dpnzdy.github.io/ZinniaSharkNote/';
+const iconRevision = '10412402';
+
 export const writer = {
   name: 'ZinniaShark Note',
   previousName: 'Adequora Writer',
@@ -15,7 +17,8 @@ export const writer = {
   site,
   sample: `${site}docs/04_Adequora_Writer_글과_자료를_한_문서에.html`,
   screenshot: '/images/zinniashark-note-screen-1.0.2.png?v=20261108',
-  icon: '/images/adequora-writer-icon.webp?v=20261108',
+  icon: `/images/adequora-writer-icon.webp?v=${iconRevision}`,
+  favicon: `/images/zinniashark-note-favicon.png?v=${iconRevision}`,
 } as const;
 
 export function productPage(locale: 'en' | 'ko', page = 'index.html') {

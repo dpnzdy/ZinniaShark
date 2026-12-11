@@ -10,9 +10,10 @@ interface Props {
   locale?: Locale;
   image?: string;
   imageAlt?: string;
+  favicon?: string;
 }
 
-const { title, description, path = '/', locale = 'en', image = '/og-image.svg', imageAlt } = Astro.props;
+const { title, description, path = '/', locale = 'en', image = '/og-image.svg', imageAlt, favicon = '/images/logo.png' } = Astro.props;
 const socialImage = new URL(image, Astro.site);
 const labels = ui[locale];
 const href = (target: string) => localizedPath(target, locale);
@@ -32,7 +33,7 @@ const fullTitle = title === 'ZINNIASHARK' ? title : `${title} · ZINNIASHARK`;
     <link rel="alternate" hreflang="en" href={englishURL} />
     <link rel="alternate" hreflang="ko" href={koreanURL} />
     <link rel="alternate" hreflang="x-default" href={englishURL} />
-    <link rel="icon" href="/images/logo.png" type="image/png" />
+    <link rel="icon" href={favicon} type="image/png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZINNIASHARK" />
     <meta property="og:title" content={fullTitle} />
