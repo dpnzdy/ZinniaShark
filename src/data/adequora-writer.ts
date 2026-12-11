@@ -16,7 +16,15 @@ export const writer = {
   email: 'dpnzdy@zinniashark.com',
   site,
   sample: `${site}docs/04_Adequora_Writer_글과_자료를_한_문서에.html`,
-  screenshot: '/images/zinniashark-note-screen-1.0.2.png?v=20261108',
+  screenshot: {
+    src: '/images/zinniashark-note-windows-pro-2026-12-11.png',
+    width: 1300,
+    height: 900,
+    alt: {
+      ko: 'Windows용 ZinniaShark Note Pro 개발판에서 동영상 미리보기와 오디오 재생 버튼이 있는 문서를 연 화면',
+      en: 'ZinniaShark Note Pro development build on Windows displaying a document with a video preview and audio playback controls',
+    },
+  },
   icon: `/images/adequora-writer-icon.webp?v=${iconRevision}`,
   favicon: `/images/zinniashark-note-favicon.png?v=${iconRevision}`,
 } as const;

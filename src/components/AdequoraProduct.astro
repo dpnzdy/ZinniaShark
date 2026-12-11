@@ -9,7 +9,7 @@ interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
 ---
-<Layout locale={locale} title="ZinniaShark Note" favicon={writer.favicon} description={ko ? '글·표·이미지·음성·영상을 하나의 .adq 파일에 담는 Windows·Android 문서 편집기입니다.' : 'A document editor for Windows and Android that keeps text, tables, images, audio, and video in one local .adq file.'} path="/products/adequora-writer/" image={writer.screenshot} imageAlt={ko ? 'ZinniaShark Note의 공개 샘플 문서 편집 화면' : 'The ZinniaShark Note editor with a public sample document'}>
+<Layout locale={locale} title="ZinniaShark Note" favicon={writer.favicon} description={ko ? '글·표·이미지·음성·영상을 하나의 .adq 파일에 담는 Windows·Android 문서 편집기입니다.' : 'A document editor for Windows and Android that keeps text, tables, images, audio, and video in one local .adq file.'} path="/products/adequora-writer/" image={writer.screenshot.src} imageAlt={writer.screenshot.alt[locale]}>
   <section class="page-hero product-hero">
     <div class="container product-hero-grid">
       <div>
