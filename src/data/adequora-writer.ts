@@ -15,7 +15,6 @@ export const writer = {
   windowsOffer: { blocks: 500, media: 15, trialDays: 30, price: 'USD $15.99' },
   email: 'dpnzdy@zinniashark.com',
   site,
-  sample: `${site}docs/04_Adequora_Writer_글과_자료를_한_문서에.html`,
   screenshot: {
     src: '/images/zinniashark-note-windows-pro-2026-12-11.png',
     width: 1300,
