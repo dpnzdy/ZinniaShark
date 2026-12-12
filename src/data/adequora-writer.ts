@@ -1,4 +1,3 @@
-// Public Store package versions checked on 2026-12-11.
 const site = 'https://dpnzdy.github.io/ZinniaSharkNote/';
 const iconRevision = '10412402';
 
@@ -7,8 +6,6 @@ export const writer = {
   previousName: 'Adequora Writer',
   renamePublished: true,
   firstReleaseDate: '2026-11-03',
-  freeVersion: '1.1.7.0',
-  proVersion: '1.0.8.0',
   store: 'https://apps.microsoft.com/detail/9NKD9SB9HXMM',
   proStore: 'https://apps.microsoft.com/detail/9PFRH9QLST85',
   androidStore: 'https://play.google.com/store/apps/details?id=com.zinniashark.note',

@@ -30,7 +30,7 @@ const ko = locale === 'ko';
       <article class="card">
         <h3>Windows · Microsoft Store</h3>
         <p>{ko ? 'Free와 Pro는 별도 앱입니다. Free는 무료이며 Pro는 30일 무료 체험과 일회성 구매를 제공합니다.' : 'Free and Pro are separate apps. Free is available at no charge, and Pro offers a 30-day free trial and a one-time purchase.'}</p>
-        <p class="product-meta">Free {writer.freeVersion} · Pro {writer.proVersion} · Windows x64</p>
+        <p class="product-meta">Windows x64</p>
         <div class="actions"><StoreButton {locale} /><StoreButton {locale} edition="pro" /></div>
         <p><a href={productPage(locale, 'download.html#editions')} hreflang={locale}>{ko ? 'Windows 에디션 비교' : 'Compare Windows editions'} ↗</a></p>
       </article>

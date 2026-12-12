@@ -8,7 +8,7 @@
 - Windows 방침 시행일은 2026-11-01입니다. 제품 사이트의 ko/app-privacy.html과 en/app-privacy.html에 연결합니다.
 - Android 방침 v1.2의 시행일은 2026-12-09입니다. ko/android-app-privacy.html과 en/android-app-privacy.html에 연결합니다.
 - 제품 사이트 주소는 `src/data/adequora-writer.ts`의 `productPage`에서 언어에 맞춰 구성합니다.
-- 한·영 홈·제품·지원에서 Google Play 설치 링크를 제공합니다. 제품 상세의 Windows Free·Pro 버전과 Store 링크는 `src/data/adequora-writer.ts`에서 관리합니다.
+- 한·영 홈·제품·지원에서 Google Play 설치 링크를 제공합니다. 제품 상세의 Windows Free·Pro Store 링크는 `src/data/adequora-writer.ts`에서 관리합니다.
 
 ## 검증
 
