@@ -1,33 +1,174 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProductPreview from './ProductPreview.astro';
 import StoreButton from './StoreButton.astro';
-import { localizedPath, type Locale } from '../i18n/ui';
-import { productPage, writer } from '../data/adequora-writer';
+import type { Locale } from '../i18n/ui';
+import { writer } from '../data/adequora-writer';
+
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ko = locale === 'ko';
-const prefix = ko ? '/ko' : '';
+const title = ko ? `${writer.name} 공식 사이트` : `${writer.name} Official Site`;
 const description = ko
   ? 'ZINNIASHARK는 글과 자료를 내 파일로 보관하는 문서 편집기, ZinniaShark Note를 만듭니다.'
   : 'ZINNIASHARK makes ZinniaShark Note, a document editor for keeping your writing and source material together in a file of your own.';
+const { blocks, media, trialDays, price } = writer.windowsOffer;
+const freeLimits = ko
+  ? `무료 · 문서당 최상위 블록 ${blocks}개, 미디어 ${media}개`
+  : `Free · ${blocks} top-level blocks and ${media} media items per document`;
+const proLimits = ko
+  ? `${trialDays}일 무료 체험 · 블록과 미디어 개수 제한 해제`
+  : `${trialDays}-day free trial · Document block and media count limits removed`;
+const proPrice = ko ? `${price} · 일회성 구매` : `${price} · One-time purchase`;
+const countLimitRemoved = ko ? '개수 제한 해제' : 'Count limit removed';
+const comparison = [
+  [ko ? '가격' : 'Price', ko ? '무료' : 'Free of charge', proPrice],
+  [ko ? '무료 이용' : 'Free access', ko ? '기간 제한 없이 무료' : 'Free with no time limit', ko ? `${trialDays}일 무료 체험` : `${trialDays}-day trial`],
+  [ko ? '문서당 최상위 블록' : 'Top-level blocks per document', blocks, countLimitRemoved],
+  [ko ? '문서당 미디어' : 'Media items per document', media, countLimitRemoved],
+];
 ---
-<Layout {locale} title="ZINNIASHARK" {description} path="/">
-  <section class="company-lead container">
-    <div>
-      <p class="product-identity"><img src={writer.icon} width="34" height="34" alt=""/>ZinniaShark Note</p>
-      <h1>{ko ? '오래 간직할 기록을 위한 소프트웨어' : 'Software for records worth keeping'}</h1>
-      <p>{description}</p>
-      <div class="actions">
-        <a class="button" href={productPage(locale, 'download.html#editions')} hreflang={locale}>{ko ? 'Windows 다운로드' : 'Download for Windows'}</a>
-        <StoreButton {locale} edition="android" />
-      </div>
-      <p class="platform-line"><a href={localizedPath('/products/adequora-writer/', locale)}>{ko ? 'ZinniaShark Note 살펴보기' : 'Explore ZinniaShark Note'} →</a></p>
+<Layout {locale} {title} {description} path="/" showRenameNotice={false}>
+  <section class="home-intro container" aria-labelledby="home-title">
+    <h1 class="app-heading" id="home-title">
+      <img src={writer.icon} width="52" height="52" alt="" />
+      <span>ZinniaShark <span class="app-name-accent">Note</span></span>
+    </h1>
+    <p class="home-tagline">{ko ? '간결하고 강력한 문서 편집기' : 'Simple. Powerful. Essential.'}</p>
+    <p>{ko ? '글을 쓰고, 자료를 모으고, 문서를 간편하게 정리하세요.' : 'More than a notepad. Without the complexity of a traditional word processor.'}</p>
+    <div class="home-message">
+      <p>{ko ? '글 · 표 · 이미지 · 오디오 · 비디오' : 'Text · Tables · Images · Audio · Video'}</p>
+      <p class="home-tagline">{ko ? '모든 자료를 파일 하나에.' : 'All Your Content. One File.'}</p>
+      <p>{ko ? '내 기록을 내 파일로 간직하세요.' : 'Your Notes. Your Files. Your Privacy.'}</p>
     </div>
-    <ProductPreview {locale} eager />
   </section>
-  <section class="company-links container" aria-label={ko ? '지원 및 문의' : 'Support and contact'}>
-    <a href={prefix + '/support/'}><strong>{ko ? '제품 지원' : 'Product support'} →</strong><span>{ko ? '설치, 문서 저장, 사용 방법을 확인하세요.' : 'Find help with installation, editing, and saving documents.'}</span></a>
-    <a href={prefix + '/contact/'}><strong>{ko ? '회사 문의' : 'Contact ZINNIASHARK'} →</strong><span>{ko ? '제품과 회사에 대해 문의하세요.' : 'Get in touch about the product or the company.'}</span></a>
+
+  <section class="home-section" aria-labelledby="download-title">
+    <div class="container">
+      <h2 id="download-title">{ko ? 'ZinniaShark Note 다운로드' : 'Download ZinniaShark Note'}</h2>
+      <div class="home-downloads">
+        <section class="download-platform" aria-labelledby="windows-download">
+          <h3 id="windows-download">Windows <span>Microsoft Store</span></h3>
+          <div class="windows-options">
+            <article class="home-download-card">
+              <div>
+                <h4>Windows Free</h4>
+                <p>{freeLimits}</p>
+              </div>
+              <StoreButton {locale} edition="free" prominent />
+            </article>
+            <article class="home-download-card">
+              <div>
+                <h4>Windows Pro</h4>
+                <p>{proLimits}</p>
+              </div>
+              <StoreButton {locale} edition="pro" prominent />
+              <p class="download-price">{proPrice}</p>
+            </article>
+          </div>
+        </section>
+        <section class="download-platform" aria-labelledby="android-download">
+          <h3 id="android-download">Android <span>Google Play</span></h3>
+          <div class="home-download-card">
+            <p>{ko ? `무료 설치 · Android ${writer.androidMinimumVersion} 이상` : `Install for free · Android ${writer.androidMinimumVersion} or later`}</p>
+            <StoreButton {locale} edition="android" prominent />
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-comparison" aria-labelledby="comparison-title">
+    <div class="container">
+      <h2 id="comparison-title">{ko ? 'Windows 에디션 비교' : 'Compare Windows editions'}</h2>
+      <p id="comparison-note">{ko ? 'Free와 Pro는 별도 앱입니다. 지역별 가격은 Microsoft Store에서 확인하세요.' : 'Free and Pro are separate apps. Check Microsoft Store for local pricing.'}</p>
+      <div class="comparison-frame">
+        <table aria-labelledby="comparison-title" aria-describedby="comparison-note">
+          <thead>
+            <tr><th scope="col">{ko ? '항목' : 'Item'}</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+          </thead>
+          <tbody>
+            {comparison.map(([item, free, pro]) => (
+              <tr><th scope="row">{item}</th><td>{free}</td><td>{pro}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 </Layout>
+
+<style>
+  .home-intro {
+    padding-block: clamp(48px, 7.5vw, 80px);
+    text-align: center;
+  }
+  .home-intro .app-heading { justify-content: center; margin: 0 auto clamp(23px, 4vw, 38px); }
+  .home-intro p { margin: 0; }
+  .home-intro .home-tagline {
+    margin-bottom: 16px;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+  }
+  .home-message { margin-top: clamp(25px, 4.5vw, 48px); }
+  .home-message .home-tagline { margin-top: 10px; }
+  .home-section {
+    border-top: 1px solid var(--section-rule);
+    padding-block: clamp(28px, 4vw, 40px);
+  }
+  .home-section h2 { font-size: clamp(1.75rem, 4vw, 2.55rem); margin-bottom: clamp(18px, 4vw, 42px); }
+  .home-downloads { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+  .download-platform {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 10px;
+    padding: 15px 16px 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f2f7fc;
+  }
+  .download-platform h3 { margin: 0; font-size: 1.1rem; }
+  .download-platform h3 span { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: 0; }
+  .windows-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-download-card {
+    display: grid;
+    grid-template-rows: 1fr auto minmax(1.45em, auto);
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+  .home-download-card h4 { margin: 0 0 2px; font-size: 1rem; line-height: 1.25; }
+  .home-download-card p { margin: 0; color: var(--muted); }
+  .home-download-card :global(.store-button) { margin-top: 4px; min-height: 44px; padding: 8px 10px; }
+  .home-download-card .download-price { font-size: .8rem; }
+  .home-comparison { padding-bottom: clamp(32px, 6.5vw, 72px); }
+  .home-comparison h2 { margin-bottom: 12px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .home-comparison p { color: var(--muted); margin: 0 0 12px; }
+  .comparison-frame { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .comparison-frame table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .875rem; }
+  .comparison-frame th, .comparison-frame td {
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--line);
+  }
+  .comparison-frame tr > * + * { border-left: 1px solid var(--line); }
+  .comparison-frame thead th, .comparison-frame tbody th { background: #eff3f9; }
+  .comparison-frame thead th:first-child { width: 40%; }
+  .comparison-frame td { color: var(--muted); }
+  .comparison-frame tbody tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 760px) {
+    .home-downloads { grid-template-columns: 1fr; }
+    .home-download-card { grid-template-rows: auto auto; gap: 6px; }
+  }
+  @media (max-width: 520px) {
+    .windows-options { grid-template-columns: 1fr; }
+    .comparison-frame th, .comparison-frame td { padding: 8px; }
+  }
+</style>

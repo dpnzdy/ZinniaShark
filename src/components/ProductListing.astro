@@ -1,24 +1,109 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import StoreButton from './StoreButton.astro';
-import ProductPreview from './ProductPreview.astro';
-import { writer } from '../data/adequora-writer';
+import { viewer, writer } from '../data/adequora-writer';
 import { localizedPath, type Locale } from '../i18n/ui';
+
 interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
+const title = ko ? '제품' : 'Products';
+const description = ko
+  ? 'Windows와 Android에서 ZinniaShark Note로 ADQ 문서를 편집하고, ZinniaShark Note Viewer로 읽을 수 있습니다.'
+  : 'Edit ADQ documents with ZinniaShark Note or read them with ZinniaShark Note Viewer on Windows and Android.';
+const features = ko ? [
+  ['파일 하나에 글과 자료를.', '글, 표, 사진, 오디오, 동영상을 하나의 .adq 파일에 담아 편집하고 저장하세요.'],
+  ['로컬 저장.', 'PC나 휴대전화에 파일을 저장하고 클라우드 없이 편집할 수 있습니다.'],
+  ['비밀번호 보호.', '문서에 비밀번호를 설정해 내용을 암호화할 수 있습니다.'],
+  ['간결한 편집.', '글을 쓰고 서식을 지정하며 자료를 정리할 수 있습니다.'],
+  ['Windows와 Android 지원.', '두 플랫폼에서 호환되는 .adq 문서를 열 수 있습니다.'],
+] : [
+  ['All-in-one document.', 'Edit and save text, tables, photos, audio, and video in one .adq file.'],
+  ['Local storage.', 'Save files on your PC or phone and edit without cloud storage.'],
+  ['Password protection.', 'Set a document password to encrypt its contents.'],
+  ['Simple editing.', 'Write, format, and organize your material with a focused set of tools.'],
+  ['Windows and Android.', 'Open compatible .adq documents on both platforms.'],
+];
 ---
-<Layout locale={locale} title={ko ? '제품' : 'Products'} description={ko ? 'ZINNIASHARK의 제품을 살펴보세요. Windows와 Android용 문서 편집기 ZinniaShark Note를 만나보세요.' : 'Explore ZINNIASHARK software. Discover ZinniaShark Note, a document editor for Windows and Android.'} path="/products/">
-  <section class="page-hero"><div class="container"><span class="eyebrow">{ko ? '제품' : 'Products'}</span><h1>{ko ? '목적이 분명한 도구.' : 'Tools with a clear purpose.'}</h1><p>{ko ? '유용한 일을 더 간편하게 할 수 있는 응용 소프트웨어와 모바일 앱을 만듭니다.' : 'We build application software and mobile apps that make useful work feel simpler.'}</p></div></section>
-  <section class="section"><div class="container"><article class="product-panel">
-    <div>
-      <div class="product-identity"><img src={writer.icon} width="48" height="48" alt="" /><span class="eyebrow">{'Windows · Android'}</span></div>
-      <h2>ZinniaShark Note</h2>
-      <p class="muted">{ko ? '글, 표, 이미지, 오디오, 비디오를 하나의 로컬 .adq 파일에 담으세요. Windows에서는 Microsoft Store, Android에서는 Google Play에서 설치하세요.' : 'Keep writing, tables, images, audio, and video together in one local .adq file. Available from Microsoft Store for Windows and Google Play for Android.'}</p>
-      <div class="actions"><StoreButton {locale} /><StoreButton {locale} edition="android" /><a class="button secondary" href={localizedPath('/products/adequora-writer/', locale)}>{ko ? '제품 보기' : 'View product'}</a></div>
-      <p class="product-meta muted">Windows 10 22H2+ · Windows 11 · x64</p>
-      <a href={localizedPath('/products/adequora-writer/', locale) + '#development'}>{ko ? '플랫폼과 에디션 안내' : 'Platforms and editions'}</a>
+<Layout {locale} {title} {description} path="/products/" showRenameNotice={false}>
+  <h1 class="sr-only">{title}</h1>
+  <section class="product-list-section" aria-labelledby="note-title">
+    <div class="container">
+      <h2 class="app-heading" id="note-title">
+        <img src={writer.icon} width="52" height="52" alt="" />
+        <a href={localizedPath('/products/adequora-writer/', locale)}>
+          ZinniaShark <span class="app-name-accent">Note</span>
+        </a>
+      </h2>
+      <ul class="product-features">
+        {features.map(([label, explanation]) => <li><strong>{label}</strong> {explanation}</li>)}
+      </ul>
+      <div class="product-downloads">
+        <article class="product-download">
+          <h3>Windows Free</h3>
+          <StoreButton {locale} edition="free" prominent />
+        </article>
+        <article class="product-download">
+          <h3>Windows Pro</h3>
+          <StoreButton {locale} edition="pro" prominent />
+        </article>
+        <article class="product-download">
+          <h3>Android</h3>
+          <StoreButton {locale} edition="android" prominent />
+        </article>
+      </div>
     </div>
-    <ProductPreview locale={locale} />
-  </article></div></section>
+  </section>
+  <section class="product-list-section" aria-labelledby="viewer-title">
+    <div class="container">
+      <h2 class="app-heading" id="viewer-title">
+        <img src={viewer.icon} width="52" height="52" alt="" />
+        <span>ZinniaShark <span class="app-name-accent">Note Viewer</span></span>
+      </h2>
+      <p class="viewer-description">{ko ? 'ADQ 문서를 열고 찾아볼 수 있는 읽기 전용 앱입니다.' : 'Open and browse ADQ documents in a read-only viewer.'}</p>
+      <div class="product-downloads">
+        <article class="product-download">
+          <h3>Windows</h3>
+          <StoreButton {locale} edition="viewer-windows" prominent />
+        </article>
+        <article class="product-download">
+          <h3>Android</h3>
+          <StoreButton {locale} edition="viewer-android" prominent />
+        </article>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .product-list-section { padding-block: clamp(38px, 7.5vw, 76px); }
+  .product-list-section + .product-list-section { border-top: 1px solid var(--section-rule); }
+  .app-heading { margin-bottom: clamp(20px, 4vw, 38px); }
+  .app-heading a:hover { text-decoration: underline; text-underline-offset: .12em; }
+  .product-features { margin: 0; padding-inline-start: 1em; }
+  .product-features li::marker { font-size: .75em; }
+  .viewer-description { margin: 0; color: var(--muted); }
+  .product-downloads {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(24px, 7vw, 72px);
+  }
+  .product-download {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: clamp(12px, 3vw, 30px);
+    padding: 16px clamp(14px, 2.4vw, 24px) 24px;
+    border: 1px solid #8799ac;
+  }
+  .product-download + .product-download { border-left: 0; }
+  .product-download h3 { margin: 0; font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+  .product-download :global(.store-button) {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: .875rem;
+  }
+  @media (max-width: 760px) {
+    .product-downloads { grid-template-columns: 1fr; gap: 10px; }
+    .product-download, .product-download + .product-download { padding: 14px; border-left: 1px solid #8799ac; }
+  }
+</style>

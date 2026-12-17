@@ -9,6 +9,7 @@ export const writer = {
   store: 'https://apps.microsoft.com/detail/9NKD9SB9HXMM',
   proStore: 'https://apps.microsoft.com/detail/9PFRH9QLST85',
   androidStore: 'https://play.google.com/store/apps/details?id=com.zinniashark.note',
+  androidMinimumVersion: '8.0',
   windowsOffer: { blocks: 500, media: 15, trialDays: 30, price: 'USD $15.99' },
   email: 'dpnzdy@zinniashark.com',
   site,
@@ -23,6 +24,13 @@ export const writer = {
   },
   icon: `/images/adequora-writer-icon.webp?v=${iconRevision}`,
   favicon: `/images/zinniashark-note-favicon.png?v=${iconRevision}`,
+} as const;
+
+export const viewer = {
+  name: 'ZinniaShark Note Viewer',
+  icon: '/images/zinniashark-note-viewer.png',
+  store: 'https://apps.microsoft.com/detail/9N9X0SZ3152N',
+  androidStore: 'https://play.google.com/store/apps/details?id=com.zinniashark.note.viewer',
 } as const;
 
 export function productPage(locale: 'en' | 'ko', page = 'index.html') {
