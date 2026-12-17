@@ -10,12 +10,14 @@ const ko = locale === 'ko';
 const { blocks, media, trialDays, price } = writer.windowsOffer;
 const faqs = ko ? [
   ['어떤 PC에서 사용할 수 있나요?', 'Windows 10 22H2(빌드 19045) 이상 또는 Windows 11의 x64 PC용입니다. 편집 화면에는 Microsoft Edge WebView2 Evergreen Runtime이 필요합니다.'],
-  ['문서는 어디에 저장하나요?', '동기화되지 않는 로컬 고정 NTFS 드라이브의 일반 폴더에 .adq 파일로 저장하세요. OneDrive·네트워크 공유·USB 등 이동식 저장소에는 저장을 지원하지 않습니다. 중요한 문서는 저장한 뒤 별도 사본으로 백업하세요. Ctrl+S로 저장할 수 있으며, 활성 문서 자동 저장은 설정에서 켤 수 있습니다.'],
+  ['Windows에서 문서는 어디에 저장하나요?', '동기화되지 않는 로컬 고정 NTFS 드라이브의 일반 폴더에 .adq 파일로 저장하세요. OneDrive 동기화 폴더, 네트워크 공유 폴더, USB 등 이동식 저장소에는 직접 저장할 수 없습니다. 중요한 문서는 저장한 뒤 별도 사본으로 백업하세요. Ctrl+S로 저장할 수 있으며, 활성 문서 자동 저장은 설정에서 켤 수 있습니다.'],
+  ['Android에서 문서는 어디에 저장하나요?', '기본 저장 폴더는 Documents/ZinniaSharkNote입니다. ‘다른 위치에 저장’을 선택하면 Android 시스템 파일 선택기에서 .adq 파일을 저장할 위치를 고를 수 있습니다. 클라우드 저장소를 선택했다면 동기화 완료 여부는 해당 저장소 앱에서 확인하세요.'],
   ['.adq 파일에는 무엇을 담을 수 있나요?', '글, 표, 이미지, 오디오, 비디오를 하나의 문서에 담을 수 있습니다. 현재 앱은 ADQ2 문서와 논리 형식 v3를 지원하며 과거 ADQ 형식은 지원하지 않습니다. Windows는 PDF 내보내기를, Android는 Markdown 가져오기와 HTML 내보내기를 지원합니다.'],
   ['인터넷 연결 없이 사용할 수 있나요?', '문서 작성·열기·저장은 로컬에서 동작합니다. Microsoft Store나 Google Play에서 앱을 설치하거나 업데이트할 때는 인터넷 연결이 필요할 수 있습니다.'],
 ] : [
   ['Which PCs are supported?', 'Use an x64 PC with Windows 10 22H2 (build 19045) or later, or Windows 11. The editor requires Microsoft Edge WebView2 Evergreen Runtime.'],
-  ['Where should I save documents?', 'Save .adq files in a non-synced folder on a local fixed NTFS drive. Saving to OneDrive, network shares, USB, or other removable storage is not supported. Keep separate backup copies of important saved files. Press Ctrl+S to save, or enable active-document autosave in Settings.'],
+  ['Where should I save documents on Windows?', 'Save .adq files in a non-synced folder on a local fixed NTFS drive. Direct saving to OneDrive-synced folders, network shares, or removable storage such as USB drives is not supported. Keep separate backup copies of important saved files. Press Ctrl+S to save, or enable active-document autosave in Settings.'],
+  ['Where should I save documents on Android?', 'The default folder is Documents/ZinniaSharkNote. Select “Save Elsewhere” to choose where to save the .adq file in the Android system file picker. If you choose cloud storage, check the storage provider’s app to see when syncing is complete.'],
   ['What can an .adq file contain?', 'An .adq file brings writing, tables, images, audio, and video together. The current app supports ADQ2 documents with logical format version 3; legacy ADQ formats are not supported. Windows can export to PDF. Android can import Markdown and export to HTML.'],
   ['Can I work offline?', 'Writing, opening, and saving documents work locally. Installing or updating the app through Microsoft Store or Google Play may require internet access.'],
 ];

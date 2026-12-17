@@ -8,13 +8,14 @@ import type { Locale } from '../i18n/ui';
 interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
+const title = ko ? `${writer.name} — Windows·Android 문서 편집기` : `${writer.name} — Document Editor for Windows and Android`;
 ---
-<Layout locale={locale} title="ZinniaShark Note" favicon={writer.favicon} description={ko ? '글·표·이미지·음성·영상을 하나의 .adq 파일에 담는 Windows·Android 문서 편집기입니다.' : 'A document editor for Windows and Android that keeps text, tables, images, audio, and video in one local .adq file.'} path="/products/adequora-writer/" image={writer.screenshot.src} imageAlt={writer.screenshot.alt[locale]}>
+<Layout {locale} {title} favicon={writer.favicon} description={ko ? '글·표·이미지·음성·영상을 하나의 .adq 파일에 담는 Windows·Android 문서 편집기입니다.' : 'A document editor for Windows and Android that keeps text, tables, images, audio, and video in one local .adq file.'} path="/products/adequora-writer/" image={writer.screenshot.src} imageAlt={writer.screenshot.alt[locale]}>
   <section class="page-hero product-hero">
     <div class="container product-hero-grid">
       <div>
-        <div class="product-identity"><img src={writer.icon} width="52" height="52" alt="" /><span class="eyebrow">ZinniaShark Note</span></div>
-        <h1>{ko ? '글과 미디어 자료를 한 문서에.' : 'Writing and media, in one document.'}</h1>
+        <div class="product-identity"><img src={writer.icon} width="52" height="52" alt="" /></div>
+        <h1>{writer.name}</h1>
         <p>{ko ? '글, 표, 이미지, 음성, 영상을 하나의 .adq 파일에 담고 Windows와 Android에서 열어 편집하세요.' : 'Keep text, tables, images, audio, and video in one .adq file that you can open and edit on Windows and Android.'}</p>
         <div class="actions">
           <a class="button" href="#development">{ko ? 'Windows 다운로드' : 'Download for Windows'}</a>
